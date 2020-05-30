@@ -56,6 +56,12 @@ git clone https://github.com/swaywm/wlroots
 cd wlroots && meson build --prefix=$WF_PREFIX && ninja -C build && ninja -C build install
 ```
 
+## Widgets requirements (optional)
+
+```sh
+sudo apt install upower
+```
+
 ## Compile Wayfire
 
 ```sh
