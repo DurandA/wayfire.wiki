@@ -32,28 +32,28 @@ sudo apt install pulseaudio
 ```sh
 cd ~/src
 git clone https://gitlab.freedesktop.org/wayland/wayland
-cd wayland && ./autogen.sh --prefix=$prefix --disable-documentation && make && make install
+cd wayland && ./autogen.sh --prefix=$WF_PREFIX --disable-documentation && make && make install
 ```
 
 ### Wayland Protocols
 ```sh
 cd ~/src
 git clone git://anongit.freedesktop.org/wayland/wayland-protocols
-cd wayland-protocols && ./autogen.sh --prefix=$prefix && make && make install
+cd wayland-protocols && ./autogen.sh --prefix=$WF_PREFIX && make && make install
 ```
 
 ### LibXCB
 ```sh
 cd ~/src
 git clone git://anongit.freedesktop.org/xcb/libxcb
-cd libxcb && ./autogen.sh --prefix=$prefix && make && make install
+cd libxcb && ./autogen.sh --prefix=$WF_PREFIX && make && make install
 ```
 
 ### wlroots
 ```sh
 cd ~/src
 git clone https://github.com/swaywm/wlroots
-cd wlroots && meson build --prefix=$prefix && ninja -C build && ninja -C build install
+cd wlroots && meson build --prefix=$WF_PREFIX && ninja -C build && ninja -C build install
 ```
 
 ## Compile Wayfire
@@ -61,6 +61,6 @@ cd wlroots && meson build --prefix=$prefix && ninja -C build && ninja -C build i
 ```sh
 cd ~/src
 git clone https://github.com/WayfireWM/wf-install
-cd wf-install && ./install.sh --prefix /opt/wayfire --stream master --clean
+cd wf-install && ./install.sh --prefix $WF_PREFIX --stream master --clean
 ```
 Replace `master` with a release tag (e.g. `--stream 0.4.0`) to use a particular version.
