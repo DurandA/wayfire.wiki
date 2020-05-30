@@ -59,7 +59,7 @@ cd wlroots && meson build --prefix=$WF_PREFIX && ninja -C build && ninja -C buil
 ## Widgets requirements (optional)
 
 ```sh
-sudo apt install upower
+sudo apt install upower libpulse-dev
 ```
 
 ## Compile Wayfire
