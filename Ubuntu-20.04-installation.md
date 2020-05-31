@@ -40,6 +40,18 @@ Additionally, a lot of applications will require PulseAudio.
 sudo apt install pulseaudio
 ```
 
+## Create directories
+
+We will install wayfire in _/opt/wayfire_.
+```sh
+sudo mkdir $WF_PREFIX; sudo chown $USER:$USER $WF_PREFIX
+```
+
+Additionally, create a _src_ folder to hold the source code.
+```sh
+mkdir ~/src
+``` 
+
 ## Compile dependencies
 
 ### Wayland
