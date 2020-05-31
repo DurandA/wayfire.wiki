@@ -16,16 +16,10 @@ pip3 install meson ninja
 
 ## Export environment variable
 
-Export `WF_PREFIX`, `PATH` and `PKG_CONFIG_PATH` variables in _~/.profile_:
+Export `WF_PREFIX`, ~`PATH`~ and `PKG_CONFIG_PATH` variables ~in _\~/.profile_~.
 ```sh
 export WF_PREFIX=/opt/wayfire
-export PATH=$WF_PREFIX/bin:$PATH
 export PKG_CONFIG_PATH=$WF_PREFIX/lib/pkgconfig:$WF_PREFIX/share/pkgconfig:$WF_PREFIX/lib/x86_64-linux-gnu/pkgconfig
-```
-
-Reload _~/.profile_.
-```sh
-source ~/.profile
 ```
 
 ## Sound support (optional)
