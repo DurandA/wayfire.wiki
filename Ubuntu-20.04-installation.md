@@ -48,21 +48,21 @@ mkdir ~/src
 
 ## Compile dependencies
 
-### Wayland
+### ~Wayland~
 ```sh
 cd ~/src
 git clone https://gitlab.freedesktop.org/wayland/wayland
 cd wayland && ./autogen.sh --prefix=$WF_PREFIX --disable-documentation && make && make install
 ```
 
-### Wayland Protocols
+### ~Wayland Protocols~
 ```sh
 cd ~/src
 git clone git://anongit.freedesktop.org/wayland/wayland-protocols
 cd wayland-protocols && ./autogen.sh --prefix=$WF_PREFIX && make && make install
 ```
 
-### LibXCB
+### ~LibXCB~
 ```sh
 cd ~/src
 git clone git://anongit.freedesktop.org/xcb/libxcb
@@ -70,6 +70,10 @@ cd libxcb && ./autogen.sh --prefix=$WF_PREFIX && make && make install
 ```
 
 ### wlroots
+```sh
+sudo apt install libx11-xcb-dev libxcb-xinput-dev libxcb-composite0-dev
+```
+
 ```sh
 cd ~/src
 git clone https://github.com/swaywm/wlroots
