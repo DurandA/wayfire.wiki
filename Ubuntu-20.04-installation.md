@@ -91,26 +91,9 @@ cd wf-install && ./install.sh --prefix $WF_PREFIX --stream master --clean
 ```
 Replace `master` with a release tag (e.g. `--stream 0.4.0`) to use a particular version.
 
-## Create a startup script
+## Link startup script
 
-Create an empty log file with user permissions.
+Create a symlink to use the `startwayfire` command in the terminal without its full path.
 ```sh
-sudo touch /var/log/wayfire.log
-sudo chown $USER:$USER /var/log/wayfire.log
-```
-
-Create a new file in _/usr/local/bin/wayfire_ with the following content:
-```sh
-#!/bin/bash
- 
-prefix=/opt/wayfire
-log_file=/var/log/wayfire.log
- 
-export PATH="$prefix"/bin:$PATH
-export XDG_DATA_DIRS="$prefix"/share:$XDG_DATA_DIRS
-export GTK_THEME=Adwaita:dark
-export GDK_BACKEND=wayland
-export QT_QPA_PLATFORM=wayland
-export LD_LIBRARY_PATH="$prefix"/lib:"$prefix"/lib/x86_64-linux-gnu/
-exec "$prefix"/bin/wayfire "$@" &> "$log_file"
+sudo ln -s /opt/wayfire/bin/startwayfire /usr/local/bin/startwayfire
 ```
