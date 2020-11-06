@@ -101,3 +101,14 @@ Create a symlink to use the `startwayfire` command in the terminal without its f
 ```sh
 sudo ln -s /opt/wayfire/bin/startwayfire /usr/local/bin/startwayfire
 ```
+
+# Troubleshoot
+
+### The network widget does not show any connection.
+
+Ubuntu 20.04 uses _netplan_ which is configured to use _networkd_. The WayFire network widget only works with NetworkManager. Make sure that the package `network-manager` is installed and edit `/etc/netplan/01-netcfg.yaml`. Replace `networkd` with `NetworkManager` as render:
+```
+network:
+  version: 2
+  renderer: NetworkManager
+```
